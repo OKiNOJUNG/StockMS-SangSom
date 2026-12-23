@@ -38,6 +38,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -84,6 +85,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Chart.js (for shared Multi-Factory Comparison charts matching index.html) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- xlsx-js-style (includes full SheetJS + Cell Styling for .xlsx Export) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <!-- Cloud Sync SDK + Shared StockMS Multi-Tenant Auth & Bidirectional Bridge -->
@@ -107,10 +110,14 @@
     .stockms-modal-backdrop {
       position: fixed; inset: 0; z-index: 9500; background: rgba(16, 38, 27, 0.72);
       display: flex; align-items: center; justify-content: center;
-      padding: 16px; overflow-y: auto;
+      padding: 0.85rem; overflow: hidden;
     }
     .stockms-modal-backdrop.hidden { display: none !important; }
     .stockms-modal-card {
+      width: 100%;
+      max-width: 96vw;
+      max-height: 92vh;
+      overflow-y: auto;
       background: #FFFDF7 !important;
       color: #10261B !important;
       border: 2px solid #1B3B2B !important;
@@ -118,6 +125,75 @@
       box-shadow: 0 24px 60px rgba(16, 38, 27, 0.38) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
+    }
+    /* Match index.html exact proportions, scroll containment, and chart/table styling for Multi-Factory Comparison & Admin modals */
+    #adminCompareModal,
+    #adminAuditLogsModal,
+    #adminQuotaModal {
+      background: rgba(2, 6, 23, 0.72) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    #adminCompareModal .stockms-modal-card,
+    #adminAuditLogsModal .stockms-modal-card {
+      width: 100%;
+      max-width: min(72rem, 96vw) !important;
+      max-height: 92vh !important;
+      overflow-y: auto !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35) !important;
+    }
+    #adminQuotaModal .stockms-modal-card {
+      width: 100%;
+      max-width: min(64rem, 96vw) !important;
+      max-height: 92vh !important;
+      overflow-y: auto !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35) !important;
+    }
+    .stockms-compare-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .stockms-compare-table-scroll th,
+    .stockms-compare-table-scroll td {
+      white-space: nowrap;
+    }
+    #adminCompareModal .stockms-compare-table-scroll thead th.text-left { text-align: left; }
+    #adminCompareModal .stockms-compare-table-scroll thead th.text-right { text-align: right; }
+    #adminCompareModal .stockms-compare-table-scroll thead th.text-center { text-align: center; }
+    @media (max-width: 640px) {
+      .stockms-modal-backdrop {
+        padding: 0.5rem !important;
+      }
+      .stockms-modal-card,
+      #adminCompareModal .stockms-modal-card,
+      #adminAuditLogsModal .stockms-modal-card,
+      #adminQuotaModal .stockms-modal-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 20px !important;
+      }
+      .stockms-compare-table-scroll table {
+        font-size: 11px;
+      }
+      .stockms-compare-table-scroll th,
+      .stockms-compare-table-scroll td {
+        padding: 0.5rem 0.55rem !important;
+      }
+      #adminCompareModal .stockms-modal-card,
+      #adminAuditLogsModal .stockms-modal-card,
+      #adminUserManagerModal .stockms-modal-card {
+        padding: 0.85rem !important;
+      }
     }
     /* Solid Frontend 3-Color Theme (#1B3B2B Forest, #FFFDF7/#F6EFE0 Cream, #FF3EA5 Hot Pink) for Filter Paper & Shared Modals */
     #filterPaperModal,
